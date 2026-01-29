@@ -20,6 +20,18 @@ with MainzellisteClient(base_url='http://localhost:8081', api_key='e8KcR1vcOLOTY
 print(new_patient_id)  # PQRYHQG0
 ```
 
+## Setup a test Mainzelliste instance
+
+1. Go in the `tests/docker/` directory
+```bash
+cd tests/docker/
+```
+2. Run the docker compose
+```bash
+docker-compose up -d
+```
+3. Mainzelliste should be at http://localhost:8081/
+
 ## API Reference
 
 ### MainzellisteClient
