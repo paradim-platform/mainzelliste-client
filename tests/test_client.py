@@ -1,7 +1,7 @@
 import pytest
 import requests
 
-from mainzelliste.client import MainzellisteClient
+from mainzelliste_client import MainzellisteClient
 
 URL = "http://localhost:8081"
 API_KEY = "e8KcR1vcOLOTY0lRC7RjnMbdr4ARYIGurhEUZSpbvqU="

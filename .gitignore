@@ -5,8 +5,8 @@
 !.gitignore
 !pyproject.toml
 
-!mainzelliste/
-!mainzelliste/**
+!mainzelliste_client/
+!mainzelliste_client/**
 
 !tests/
 !tests/**
