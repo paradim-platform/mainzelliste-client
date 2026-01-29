@@ -1,0 +1,14 @@
+*
+
+!README.md
+!LICENSE
+!.gitignore
+!pyproject.toml
+
+!mainzelliste/
+!mainzelliste/**
+
+!tests/
+!tests/**
+
+*.pyc

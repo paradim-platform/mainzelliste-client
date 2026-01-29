@@ -1,0 +1,52 @@
+services:
+  mainzelliste-db:
+    container_name: mainzelliste-db
+    image: postgres:9.5-alpine
+    environment:
+      - POSTGRES_DB=mainzelliste
+      - POSTGRES_USER=mainzelliste
+      - POSTGRES_PASSWORD_FILE=/run/secrets/mainzellisteDbPassword
+    volumes:
+      - mainzelliste-db-data:/var/lib/postgresql/data
+    secrets:
+      - mainzellisteDbPassword
+    networks:
+      - mainzelliste-data
+
+  mainzelliste:
+    container_name: mainzelliste
+    image: osirixfoundation/karnak-mainzelliste:extid
+    env_file: mainzelliste.env
+    ports:
+      - 8081:8080
+    secrets:
+      - mainzellisteDbPassword
+      - mainzellisteApiKey
+      - mainzellistePIDK1
+      - mainzellistePIDK2
+      - mainzellistePIDK3
+    depends_on:
+      - mainzelliste-db
+    networks:
+      - mainzelliste
+      - mainzelliste-data
+
+secrets:
+  mainzellisteDbPassword:
+    file: secrets/mainzelliste_postgres_password
+  mainzellisteApiKey:
+    file: secrets/mainzelliste_api_key
+  mainzellistePIDK1:
+    file: secrets/mainzelliste_pid_k1
+  mainzellistePIDK2:
+    file: secrets/mainzelliste_pid_k2
+  mainzellistePIDK3:
+    file: secrets/mainzelliste_pid_k3
+
+volumes:
+  mainzelliste-db-data:
+
+networks:
+  mainzelliste:
+  mainzelliste-data:
+ 
