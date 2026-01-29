@@ -12,11 +12,11 @@ pip install mainzelliste-client
 ### Basic Example
 
 ```python
-from mainzelliste.client import MainzellisteClient
+from mainzelliste_client import MainzellisteClient
 
 with MainzellisteClient(base_url='http://localhost:8081', api_key='e8KcR1vcOLOTY0lRC7RjnMbdr4ARYIGurhEUZSpbvqU=') as client:
-    new_patient_id = client.generate_patient_id('5Yp0E')    
-    
+    new_patient_id = client.generate_patient_id('5Yp0E')
+
 print(new_patient_id)  # PQRYHQG0
 ```
 
